@@ -9,18 +9,6 @@ local hyprScripts = "$HOME/.config/hypr/hyprland/scripts"
 local qsIpcCall = "qs -c $qsConfig ipc call"
 local qsIsAlive = qsIpcCall .. " TEST_ALIVE"
 
-local focusMod = "SUPER + "
-local launchMod = "SUPER + SHIFT + "
-local ctrlMod = "SUPER + CTRL + "
-local killMod = "SUPER + CTRL + SHIFT + "
-
-local hjkl = { "H", "J", "K", "L" }
-local asdf = { "A", "S", "D", "F" }
-local arrow = { "Left", "Down", "Up", "Right" }
-local ldur = { "l", "d", "u", "r" }
-
-local max_workspaces = 5
-
 hl.bind(focusMod .. "Space", hl.dsp.global("quickshell:searchToggleRelease"), { description = "Shell: Toggle search" })
 hl.bind(focusMod .. "Space", hl.dsp.exec_cmd(qsIsAlive .. " || pkill fuzzel || fuzzel"))
 
@@ -155,9 +143,25 @@ for i = 1, 4 do
   hl.bind(focusMod .. asdf[i], hl.dsp.focus({ direction = ldur[i] }))
 end
 --#/# bind = SUPER + SHIFT, hjkl/asdf,, -- Move in direction
+local function Move(i)
+  local ldur_x = { -0.025, 0.0, 0.0, 0.025 }
+  local ldur_y = { 0.0, 0.025, -0.025, 0.0 }
+  local x = ldur_x[i]
+  local y = ldur_y[i]
+  return function()
+    local w = hl.get_active_window()
+    local dsp
+    if (w ~= nil and w.floating) then
+      dsp = hl.dsp.window.move({ x = MaybePlus(w.monitor.width * x), y = MaybePlus(w.monitor.height * y), relative = true })
+    else
+      dsp = hl.dsp.window.move({ direction = ldur[i] })
+    end
+    hl.dispatch(dsp)
+  end
+end
+
 for i = 1, 4 do
-  hl.bind(ctrlMod .. hjkl[i], hl.dsp.window.move({ direction = ldur[i] }),
-    { description = "Window: Move " .. arrow[i] })
+  hl.bind(ctrlMod .. hjkl[i], Move(i), { description = "Window: Move " .. arrow[i], repeating = true })
 end
 
 hl.bind(ctrlMod .. "Q", hl.dsp.window.close(), { description = "Window: Close" })
@@ -165,8 +169,37 @@ hl.bind(killMod .. "Q", hl.dsp.exec_cmd("hyprctl kill"), { description = "Window
 
 --# Window split ratio
 --#/# binde = SUPER, ;/',, -- Adjust split ratio
-hl.bind(ctrlMod .. "Semicolon", hl.dsp.layout("splitratio -0.1"), { repeating = true })
-hl.bind(ctrlMod .. "Apostrophe", hl.dsp.layout("splitratio +0.1"), { repeating = true })
+
+local function Resize(x, y)
+  return function ()
+    local w = hl.get_active_window()
+    local dsp
+    if w == nil then
+      dsp = hl.dsp.window.resize({ x = MaybePlus(1920 * x), y = MaybePlus(1080 * y), relative = true })
+    else
+      dsp = hl.dsp.window.resize({ x = MaybePlus(w.monitor.width * x), y = MaybePlus(w.monitor.height * y), relative = true })
+    end
+    hl.dispatch(dsp)
+  end
+end
+local function ResizeXByLayout(x)
+  local dspByLayout = {
+    ["dwindle"] = hl.dsp.layout("splitratio " .. MaybePlus(x * 4)),
+    ["scrolling"] = hl.dsp.layout("colresize " .. MaybePlus(x * 4))
+  }
+  return function()
+    local w = hl.get_active_window()
+    if w == nil or w.floating or dspByLayout[w.workspace.tiled_layout] == nil then
+      Resize(x, 0)()
+    else
+      hl.dispatch(dspByLayout[w.workspace.tiled_layout])
+    end
+  end
+end
+hl.bind(ctrlMod .. "Left", ResizeXByLayout(-0.025), { repeating = true })
+hl.bind(ctrlMod .. "Down", Resize(0, -0.025), { repeating = true })
+hl.bind(ctrlMod .. "Up", Resize(0, 0.025), { repeating = true })
+hl.bind(ctrlMod .. "Right", ResizeXByLayout(0.025), { repeating = true })
 --# Positioning mode
 hl.bind(ctrlMod .. "W", hl.dsp.window.float({ action = "toggle" }), { description = "Window: Float/Tile" })
 hl.bind(ctrlMod .. "Return", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }),
