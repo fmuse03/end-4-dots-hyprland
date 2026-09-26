@@ -7,6 +7,7 @@ hjkl = { "H", "J", "K", "L" }
 asdf = { "A", "S", "D", "F" }
 arrow = { "Left", "Down", "Up", "Right" }
 ldur = { "l", "d", "u", "r" }
+hnpe = { "Home", "Next", "Prior", "End" }
 
 max_workspaces = 5
 

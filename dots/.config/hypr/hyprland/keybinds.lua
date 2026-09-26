@@ -132,10 +132,6 @@ hl.bind(focusMod .. "ALT + M", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SOURCE@ 
 
 --#!
 --##! Window
---# Focusing
-hl.bind(focusMod .. "mouse:272", hl.dsp.window.drag(), { mouse = true, description = "Window: Move" })
-hl.bind(focusMod .. "mouse:274", hl.dsp.window.drag(), { mouse = true })
-hl.bind(ctrlMod .. "mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Window: Resize" })
 --#/# bind = SUPER + hjkl/asdf,, -- Focus in direction
 for i = 1, 4 do
   hl.bind(focusMod .. hjkl[i], hl.dsp.focus({ direction = ldur[i] }),
