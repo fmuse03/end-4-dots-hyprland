@@ -42,12 +42,12 @@ hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"),
   { locked = true, repeating = true, description = "Media: Volume down" })
 
-hl.bind(ctrlMod .. "T", hl.dsp.global("quickshell:wallpaperSelectorToggle"),
+hl.bind(launchMod .. "T", hl.dsp.global("quickshell:wallpaperSelectorToggle"),
   { description = "Shell: Change wallpaper" })
-hl.bind(ctrlMod .. "ALT + T", hl.dsp.global("quickshell:wallpaperSelectorRandom"),
+hl.bind(launchMod .. "ALT + T", hl.dsp.global("quickshell:wallpaperSelectorRandom"),
   { description = "Shell: Random wallpaper" })
-hl.bind(ctrlMod .. "T", hl.dsp.exec_cmd(qsIsAlive .. " || " .. qsScripts .. "/colors/switchwall.sh"))
-hl.bind(ctrlMod .. "R", hl.dsp.exec_cmd("killall ydotool qs quickshell; qs -c $qsConfig &"),
+hl.bind(launchMod .. "T", hl.dsp.exec_cmd(qsIsAlive .. " || " .. qsScripts .. "/colors/switchwall.sh"))
+hl.bind(killMod .. "R", hl.dsp.exec_cmd("killall ydotool qs quickshell; qs -c $qsConfig &"),
   { description = "Shell: Restart widgets" })
 
 --##! Utilities
