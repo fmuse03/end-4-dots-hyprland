@@ -208,6 +208,9 @@ hl.bind(ctrlMod .. "P", hl.dsp.window.pin(), { description = "Window: Pin" })
 
 --#/# bind = SUPER+ALT, Hash,, -- Send to workspace -- (1, 2, 3,...)
 for i = 1, max_workspaces do
+  hl.bind(ctrlMod .. (i % 10), function()
+    hl.dispatch(hl.dsp.window.move({ workspace = workspace_in_group(i) }))
+  end, { description = "Window: Send to workspace " .. i })
   hl.bind(ctrlMod .. "ALT + " .. (i % 10), function()
     hl.dispatch(hl.dsp.window.move({ workspace = workspace_in_group(i), follow = false }))
   end, { description = "Window: Send to workspace " .. i })
