@@ -31,7 +31,7 @@ local function toggleDrag()
     bitmask = "0x40"
     dragging = true
   end
-  hl.dispatch(hl.dsp.exec_cmd("ydotool click " .. bitmask))
+  hl.exec_cmd("ydotool click " .. bitmask)
 end
 hl.bind(focusMod .. "Prior", toggleDrag, { description = "Mouse: Toggle drag" })
 hl.bind(focusMod .. "End", hl.dsp.exec_cmd("wl-kbptr -o modes=floating,click -o mode_floating.source=detect"),
