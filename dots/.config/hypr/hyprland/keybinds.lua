@@ -128,7 +128,7 @@ hl.bind(focusMod .. "M", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SINK@ toggle")
 hl.bind("ALT + XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SOURCE@ toggle"),
   { locked = true, description = "Media: Toggle mic" })
-hl.bind(focusMod .. "ALT + M", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true })
+hl.bind(focusMod .. "T", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true })
 
 --#!
 --##! Window

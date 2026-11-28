@@ -37,6 +37,14 @@ hl.bind(focusMod .. "Prior", toggleDrag, { description = "Mouse: Toggle drag" })
 hl.bind(focusMod .. "End", hl.dsp.exec_cmd("wl-kbptr -o modes=floating,click -o mode_floating.source=detect"),
   { description = "Mouse: Auto areas" })
 
+local function muteActive()
+  local w = hl.get_active_window()
+  if w ~= nil then
+    hl.exec_cmd("wpctl set-mute -p " .. w.pid .. " toggle")
+  end
+end
+hl.bind(focusMod .. "ALT + M", muteActive, { locked = true })
+
 hl.bind(killMod .. "D", hl.dsp.dpms({ monitor = 'HDMI-A-1', action = 'disable' }))
 hl.bind(killMod .. "ALT + D", hl.dsp.dpms({ monitor = 'HDMI-A-1', action = 'enable' }))
 hl.bind(ctrlMod .. "F1", hl.dsp.workspace.move({ monitor = 'HDMI-A-1' }))
