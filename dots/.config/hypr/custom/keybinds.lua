@@ -19,6 +19,7 @@ for i = 1, 4 do
 end
 
 hl.bind(focusMod .. "Home", hl.dsp.exec_cmd("ydotool click 0xC0"), { description = "Mouse: Left click" })
+hl.bind(focusMod .. "ALT + Home", hl.dsp.exec_cmd("ydotool key 29:1; ydotool click 0xC0; ydotool key 29:0"), { description = "Mouse: Ctrl click" })
 hl.bind(focusMod .. "Next", hl.dsp.exec_cmd("ydotool click 0xC1"), { description = "Mouse: Right click" })
 local dragging = false
 local function toggleDrag()
