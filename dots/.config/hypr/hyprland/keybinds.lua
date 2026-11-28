@@ -12,8 +12,8 @@ local qsIsAlive = qsIpcCall .. " TEST_ALIVE"
 local searchToggle = hl.dsp.exec_cmd(qsIpcCall .. " search toggle || pkill fuzzel || fuzzel")
 hl.bind(launchMod .. "Space", searchToggle, { description = "Shell: Toggle search" })
 
-hl.bind(focusMod, hl.dsp.global("quickshell:workspaceNumber"), { ignore_mods = true, transparent = true })
-hl.bind(focusMod, hl.dsp.global("quickshell:workspaceNumber"),
+hl.bind("SUPER_L", hl.dsp.global("quickshell:workspaceNumber"), { ignore_mods = true, transparent = true })
+hl.bind("SUPER_L", hl.dsp.global("quickshell:workspaceNumber"),
   { ignore_mods = true, transparent = true, release = true })
 hl.bind(launchMod .. "Tab", hl.dsp.global("quickshell:overviewWorkspacesToggle"),
   { description = "Shell: Toggle overview" })
